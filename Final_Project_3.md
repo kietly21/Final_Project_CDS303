@@ -14,11 +14,54 @@ For each cluster, address:
 
 ### 2.1 What are its defining characteristics?
 
+#### High-Density, Theft-Dominated (76 tracts)
+The key defining characteristics are that it has the highest crime density, with a median of 359 incidents per km^2. Remaining theft accounts for the largest amount of incidents (54.2%), accompanied by theft related to vehicles. Violent crime (8%) and gun-related crime (3.7%) occupy relatively small proportions. Crime is most condensed during the evening, with 45.5% of incidents happening between 3:00 PM and 10:59 PM. These zones also have the highest population density and median household income of about $135,000, accompanied by the lowest poverty rate (8.7%). 
+
+#### Late-Night and Weekend (25 tracts)
+This cluster is primarily defined by the timing of its crime. Roughly, 30.9% of incidents happen from 11:00 PM to 6:59 AM, while 32.3% occur on weekends. Both are the highest shares among the four clusters. These areas also have the highest density of alcohol licenses, bars, and dancing licenses. Approximately 80% of the tracts contain at least one bar or nightclub license. Its crime density is also high, with a median of roughly 353 incidents per km^2.
+
+#### Violent-Mix (42 tracts)
+The violent-mix cluster has the highest violent-related crime share of 20.9% and a gun-crime share of 13%. It also has higher ratios of assault with a deadly weapon (9.8%), robbery (8.8%), and burglary (6.2%) than other clusters. Its crime concentration is about 150 incidents per km^2. These zones also have the lowest median household income ($53,000), highest poverty rate (30.5%), and highest tenant occupants (67.9%). Most of these tracts (83%) are found in wards 7 & 8.
+
+#### Vehicle-Theft, Lower Density (31 tracts)
+This cluster has the lowest crime density, with a median of about 88 incidents per km^2. But, vehicle-relevant theft accounts for a substantial proportion of its incidents: automobile theft makes up for 29.2%, and theft from vehicles accounts for 33.3%. Collectively, these classifications portray roughly 58.5% of incidents in the regular tract. These areas also have the lowest population concentration and renter share, with a median renter share of about 33%.
+
 ### 2.2 How is it different from other clusters?
+
+#### High-Density, Theft-Dominated
+Compared to Late-Night and Weekend cluster, this aggregation has a similar total crime concentration but a lower midnight crime share (15.2% vs. 30.9%) and a higher even share (45.5% vs. 33.1%). Additionally, it has a significantly higher crime density than the Violent-Mix and Vehicle-Theft clusters. In contrast to the Violent-Mix cluster, its crime is mainly theft-related rather than violent. Compared with the Vehicle-Theft cluster, it has a higher ratio of other theft (54% vs. 29%) and a higher renter share (61% vs. 33%).
+
+#### Late-Night and Weekend
+Different from the High-Density and Theft-Dominated cluster, this cluster has a very high density of incidents during midnight hours and weekends. It also has more bar and nightclub licenses per km^2. Unlike with the Violent-Mix cluster, it has less violent incidents and significantly more nightlife establishments. Compared with the Vehicle-Theft group, it has about four times the crime density and a higher midnight crime portion (30.9% vs 14.3%).
+
+#### Violent-Mix
+This cluster varies most through its high violent-related crime and gun-crime shares. In contrast to the Vehicle-Theft cluster, both groups have moderately less nightlife establishments, however, the Violent-Mix cluster has a higher violent-crime portion (20.9% vs 8.3%) and lower median income ($53,000 vs $120,000). This has a lower crime concentration than the High-Density and Late-Night groups, but a higher proportion of violent incidents.
+
+#### Vehicle-Theft, Lower Density 
+When we compare this cluster with Violent-Mix cluster, this group has a lower violent-crime share (8.3% vs. 20.9%) and higher median income ($120,000 vs $53,000). Contray to the High-Density and Late-Night clusters, it has roughly 1/4 of their crime density and less alcohol licensed businesses. Its primary difference is the higher ratio of vehicle-related theft.
 
 ### 2.3 Are there any unexpected or interesting patterns?
 
+#### High-Density, Theft-Dominated
+Something interesting that was discovered is that this cluster has a moderately low violent-crime share however represents for roughly 40% of all violent altercations throughout the dataset. This is due to it comprising of the biggest number of tracts and incidents.
+
+#### Late-Night and Weekend
+An interesting discovery is that late-night crime does not automatically suggest more violent crimes. Its violent-crime share is only 8.8%, which is alike to the High-Density and Theft-Dominate group. Another interesting pattern is that not all tracts in this cluster have lots of bars or nightclubs. For instance, various tracts in Ward 7 contain high midnight crime shares regardless of having few nightlife establishments. This implies that nightlife venues cannot not explain late-night crime patterns across all these areas. This cluster has a somewhat low mean silhouette score of 0.24, meaning that some tracts do not match the cluster as much as others.
+
+
+#### Violent-Mix
+
+#### Vehicle-Theft, Lower Density 
+
 ### 2.4 What would be an appropriate, descriptive name for this cluster?
+
+#### High-Density, Theft-Dominated
+
+#### Late-Night and Weekend
+
+#### Violent-Mix
+
+#### Vehicle-Theft, Lower Density 
 
 Use appropriate tables and visualizations, such as:
 
