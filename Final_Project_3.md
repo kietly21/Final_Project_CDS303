@@ -48,6 +48,12 @@ Something interesting that was discovered is that this cluster has a moderately 
 #### Late-Night and Weekend
 An interesting discovery is that late-night crime does not automatically suggest more violent crimes. Its violent-crime share is only 8.8%, which is alike to the High-Density and Theft-Dominate group. Another interesting pattern is that not all tracts in this cluster have lots of bars or nightclubs. For instance, various tracts in Ward 7 contain high midnight crime shares regardless of having few nightlife establishments. This implies that nightlife venues cannot not explain late-night crime patterns across all these areas. This cluster has a somewhat low mean silhouette score of 0.24, meaning that some tracts do not match the cluster as much as others.
 
+| Bar Licenses per tract | Tracts | Median Midnight Share | Median Violent Share | Median Income | Wards |
+|---|---|---|---|---|---|
+|5 or more | 12 | 30.2% |7.2% | $114,000 | 2(6), 1(3), 6(2), 5(1) |
+|3 - 4 | 3 | 38.3% | 7.7% | $114,000 | 2, 4, 6 |
+|0 - 2 | 10 | 31.6% | 11.2% | $83,000 | 7(5), 2(2), 5, 6, 8 |
+|---|---|---|---|---|---|
 
 #### Violent-Mix
 
