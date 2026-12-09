@@ -53,21 +53,25 @@ An interesting discovery is that late-night crime does not automatically suggest
 |5 or more | 12 | 30.2% |7.2% | $114,000 | 2(6), 1(3), 6(2), 5(1) |
 |3 - 4 | 3 | 38.3% | 7.7% | $114,000 | 2, 4, 6 |
 |0 - 2 | 10 | 31.6% | 11.2% | $83,000 | 7(5), 2(2), 5, 6, 8 |
-|---|---|---|---|---|---|
 
 #### Violent-Mix
+The most unexpected pattern is that the cluster with the greatest violent and gun crime contains the fewest businesses, so violent crime here does not follow nightlife. This argues the assumption that areas with more nightlife activity have more violent crimes. It also accounts for roughly 36% of all violent incidents and 41% of gun-related occurrences, even though it contains only 24.5% of the population. 83% of its tracts are within wards 7 & 8. Its silhouette score is 0.46, which is a high mean, making it the most clearly separated group. 
 
 #### Vehicle-Theft, Lower Density 
+Based on the results, vehicle theft is most predominant in the quietest residential areas, where there are the most owner-occupied tracts. This may suggest that parked vehicles are the primary thing to steal. The cluster is condensed in Wards 4 and 5, which contain 21 of its 31 tracts (68%), including 57% of Ward 4's tracts, with six more in Ward 7.
 
 ### 2.4 What would be an appropriate, descriptive name for this cluster?
 
 #### High-Density, Theft-Dominated
-
+This title records the two features that identify the cluster apart: the highest crime per sq kilometer, and a crime combination that is mainly theft other than vehicle theft. 
 #### Late-Night and Weekend
+This name "Late-Night and Weekend" explains the timing that defines the cluster. We did not call it "nightlife" cluster, due to only 12 of 25 tracts having five or more bar licenses and ten have two or less, so late-night crime is not always connected to establishments.
 
 #### Violent-Mix
+Violent-Mix reports the combination of offenses, a high amount of violent and gun crime. It does not indicate the most violent crime in total or the most crime overall, given that the cluster has fewer crime per square kilometer than the high-density and late-night clusters.
 
 #### Vehicle-Theft, Lower Density 
+This cluster name records the type of theft (roughly 58% of incidents are vehicle thefts) and the lowest crime density of any cluster. 
 
 Use appropriate tables and visualizations, such as:
 
