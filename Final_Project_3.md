@@ -63,8 +63,11 @@ When we compare this cluster with the Violent-Mix cluster, this group has a lowe
 
 ### 2.3 Are there any unexpected or interesting patterns?
 
+Figure 4. DC census tracts by cluster.
+
 #### High-Density, Theft-Dominated
 Something interesting that was discovered is that this cluster has a moderately low violent-crime share however represents for roughly 40% of all violent altercations throughout the dataset. This is due to it comprising of the biggest number of tracts and incidents.
+Figure 5a. High-density, theft-dominated tracts
 
 #### Late-Night and Weekend
 An interesting discovery is that late-night crime does not automatically suggest more violent crimes. Its violent-crime share is only 8.8%, which is alike to the High-Density and Theft-Dominate group. Another interesting pattern is that not all tracts in this cluster have lots of bars or nightclubs. For instance, various tracts in Ward 7 contain high midnight crime shares regardless of having few nightlife establishments. This implies that nightlife venues cannot not explain late-night crime patterns across all these areas. This cluster has a somewhat low mean silhouette score of 0.24, meaning that some tracts do not match the cluster as much as others.
