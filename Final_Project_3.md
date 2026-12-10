@@ -109,7 +109,7 @@ Spatial visualizations, if applicable
 
 ## 3. Classification (Random Forest)
 
-Code can be found in [DC_Crime_Characterize_Classify.ipynb](other%20files/DC_Crime_Characterize_Classify.ipynb). Figures and tables are in `figures/classification/` and `outputs/classification/` respectively.
+Code can be found in [DC_Crime_Classify.ipynb](code/DC_Crime_Classify.ipynb). Figures are in `figures/` and tables are in `outputs/classification/`.
 
 **Model.** Random Forest (RF) was chosen as it can handle a relatively small dataset (173 tracts), non-Normal and correlated data and there is no requirement to standardise. It also provides variable importance. Neural networks require a larger dataset and are less easily interpreted, so RF was selected for this analysis.
 
@@ -146,11 +146,11 @@ Cluster-level results from cross-validated analysis (for all 173 tracts):
 | Violent mix | 0.67 | 0.69 | 0.68 | 42 |
 | Low density, vehicle theft | 0.50 | 0.67 | 0.57 | 30 |
 
-![Test set confusion matrix](figures/classification/fig5_confusion_test.png)
+![Test set confusion matrix](figures/fig5_confusion_test.png)
 
 *Test set confusion matrix*
 
-![Cross-validated confusion matrix](figures/classification/fig6_confusion_cv.png)
+![Cross-validated confusion matrix](figures/fig6_confusion_cv.png)
 
 *Cross-validated confusion matrix*
 
@@ -166,7 +166,7 @@ Permutation importance relates to the decrease in macro F1 score that occurs whe
 
 Of these, poverty rate is most important (0.056). However, individual alcohol license variables are not highly important as they are highly inter-related.
 
-![Permutation importance](figures/classification/fig7_permutation_importance.png)
+![Permutation importance](figures/fig7_permutation_importance.png)
 
 *Permutation importance*
 
@@ -183,6 +183,8 @@ The late night cluster is difficult to differentiate. Within this cluster of 25 
 - Accuracy does not confirm that clusters represent useful or transferable information. The cluster analysis silhouette score was 0.33 and there is overlap between clusters.
 - For 173 tracts, there is some variability between fold results (sd ~0.06-0.07). Furthermore, the test set of 44 tracts is also quite noisy. Single variable importances fall within this inter-fold variability, other than for poverty rate and the variable types.
 - Inter-related alcohol license variables are similarly important. However, this reflects rather than causes the identified crime trends.
+
+
 ## 4. Explain Cluster Membership Using SHAP
 
 ### 4A. Global feature importance
