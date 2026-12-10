@@ -107,19 +107,82 @@ Heatmaps of cluster profiles
 
 Spatial visualizations, if applicable
 
-## 3. Apply Classification
-Artificial Neural Network (ANN)
+## 3. Classification (Random Forest)
 
-Include:
+Code can be found in [DC_Crime_Characterize_Classify.ipynb](other%20files/DC_Crime_Characterize_Classify.ipynb). Figures and tables are in `figures/classification/` and `outputs/classification/` respectively.
 
-Target variable: Cluster labels generated from your clustering analysis.
+**Model.** Random Forest (RF) was chosen as it can handle a relatively small dataset (173 tracts), non-Normal and correlated data and there is no requirement to standardise. It also provides variable importance. Neural networks require a larger dataset and are less easily interpreted, so RF was selected for this analysis.
 
-Input variables: Original variables and/or relevant supplementary variables that may help explain cluster membership.
+**Target.** The 4 cluster names identified in Task 1.
 
-Model training: Describe your train-test split, preprocessing, and model settings.
+**Inputs (15 – none were used to generate clusters).**
 
-Model evaluation: Report a confusion matrix and appropriate classification metrics, such as accuracy, precision, recall, and F1-score.
+- Number of alcohol, bar/nightclub, restaurant, retail (off-premises), entertainment, dance and cover charge licenses/km².
+- Number of metro entries and stations/km².
+- American Community Survey (ACS) data relating to residents including: population density; median household income; median age; poverty rate; percentage renting; and percentage travelling by public transport.
 
+Cluster names, IDs (GEOID, NAME and TRACT) and all crime data (proportions, numbers and rates per km² and/or 1000 residents) were not used as inputs. These were used to generate clusters. However, tract 9800 (17 people, National Mall) is excluded as ACS data for this tract is poor. There are therefore 173 tracts.
+
+### Training
+
+- Train/test split (stratified): train (75%, 129 tracts); test (25%, 44 tracts). random_state = 42.
+- Missing data (income for 8 tracts; median age and percentage renting for 1 tract each) was imputed using the median value from the training data. Tree models do not require data to be standardised.
+- Number of trees: 500. min_samples_leaf = 2. max_features = 'sqrt'. class_weight = 'balanced'. Model hyperparameters were not extensively optimised as, given the relatively small number of tracts (173), optimisation tended to optimise for random error.
+- As the test set is also small, repeated (3 times) stratified 5-fold cross-validation is additionally undertaken to assess performance.
+
+### Results
+
+| | Accuracy | Balanced accuracy | Macro F1 | Majority class baseline |
+|---|---|---|---|---|
+| Test set (44 tracts) | 0.545 | 0.465 | 0.450 | 0.432 |
+| Repeated 5-fold cross-validation (mean, sd) | 0.605 (0.058) | 0.565 (0.074) | 0.544 (0.073) | 0.439 |
+
+Cluster-level results from cross-validated analysis (for all 173 tracts):
+
+| Cluster | Precision | Recall | F1 | Number of tracts |
+|---|---|---|---|---|
+| High density, high theft | 0.74 | 0.68 | 0.71 | 76 |
+| Late night/weekend | 0.40 | 0.32 | 0.36 | 25 |
+| Violent mix | 0.67 | 0.69 | 0.68 | 42 |
+| Low density, vehicle theft | 0.50 | 0.67 | 0.57 | 30 |
+
+![Test set confusion matrix](figures/classification/fig5_confusion_test.png)
+
+*Test set confusion matrix*
+
+![Cross-validated confusion matrix](figures/classification/fig6_confusion_cv.png)
+
+*Cross-validated confusion matrix*
+
+### Important variables
+
+Permutation importance relates to the decrease in macro F1 score that occurs when a variable is randomly permuted (assessed using out-of-fold data):
+
+| Variable type | Decrease in macro F1 (sd) |
+|---|---|
+| Alcohol licenses (7 variables) | 0.185 (0.071) |
+| ACS resident data (6 variables) | 0.108 (0.045) |
+| Metro (2 variables) | 0.012 (0.036) |
+
+Of these, poverty rate is most important (0.056). However, individual alcohol license variables are not highly important as they are highly inter-related.
+
+![Permutation importance](figures/classification/fig7_permutation_importance.png)
+
+*Permutation importance*
+
+### Interpretation
+
+Violent mix tracts have the highest levels of poverty (30.5%) compared to 8.7-14.4% for other tracts. They also have almost no bars/nightclubs (median 0 licenses). Vehicle theft tracts similarly have minimal venues. By contrast, high density and late night tracts have high numbers of bars/nightclubs (4.6 and 10.8 licenses/km² respectively).
+
+The model reasonably well distinguishes between violent mix and vehicle theft tracts and the venue rich clusters (recall ~0.7).
+
+The late night cluster is difficult to differentiate. Within this cluster of 25 tracts, 9 are predicted to be high density. These are comparable to high density tracts in terms of crime density, venues and residents. What differentiates late night tracts is the time at which crimes occur. None of the input variables captures this. Therefore it is appropriate not to refer to this as a nightlife cluster.
+
+### Notes
+
+- Accuracy does not confirm that clusters represent useful or transferable information. The cluster analysis silhouette score was 0.33 and there is overlap between clusters.
+- For 173 tracts, there is some variability between fold results (sd ~0.06-0.07). Furthermore, the test set of 44 tracts is also quite noisy. Single variable importances fall within this inter-fold variability, other than for poverty rate and the variable types.
+- Inter-related alcohol license variables are similarly important. However, this reflects rather than causes the identified crime trends.
 ## 4. Explain Cluster Membership Using SHAP
 
 ### 4A. Global feature importance
