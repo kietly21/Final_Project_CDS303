@@ -189,7 +189,7 @@ The late night cluster is difficult to differentiate. Within this cluster of 25 
 SHAP was applied to the Random Forest model to comprehend how neighborhood characteristics participate in predicting association in the four crime clusters. The analysis utilized 15 non-crime predictors and the test set of 44 census tracts. Positive SHAP values drive a prediction toward a cluster, whereas negative values push it away. The results explain the model's predictions, not cause-and-effect relationships.
 
 ### 4A. Global feature importance
-
+![Global SHAP Feature Importance (test set, n = 44)](SHAP_figures/fig1_global_SHAP.png)
 #### 4A1. Which variables are most influential across the classification model?
 
 Present and interpret an overall SHAP feature importance visualization.
