@@ -189,22 +189,56 @@ The late night cluster is difficult to differentiate. Within this cluster of 25 
 SHAP was applied to the Random Forest model to comprehend how neighborhood characteristics participate in predicting association in the four crime clusters. The analysis utilized 15 non-crime predictors and the test set of 44 census tracts. Positive SHAP values drive a prediction toward a cluster, whereas negative values push it away. The results explain the model's predictions, not cause-and-effect relationships.
 
 ### 4A. Global feature importance
-![Global SHAP Feature Importance (test set, n = 44)](figures/fig1_global_SHAP.png)
-#### 4A1. Which variables are most influential across the classification model?
 
-Present and interpret an overall SHAP feature importance visualization.
+#### 4A1. Which variables are most influential across the classification model?
+![Global SHAP Feature Importance (test set, n = 44)](figures/fig1_global_SHAP.png)
+
+The global SHAP results demonstrate that the poverty rate was the most impactful variable, with a mean absolute SHAP value of 0.04995. Various important variables included median household income (0.03486), renter share (0.03006), bar/nightclub licenses (0.03070), and alcohol licenses (0.03999). In contrast, Metro entrances (0.00560) and stations (0.00381) had the lowest significance. The graph above displays the 10 most important variables. 
+
+These results imply that the model counted more on social/economic traits and alcohol-related business density than on Metro admission to identify the different clusters association. Though global importance does not indicate if a variable increases or reduces the chances of a specific cluster. 
 
 ### 4B. Cluster-specific feature importance
 
-#### 4B1. Which variables are most influential in predicting membership in each cluster?
+### High-density, theft-dominated
 
-#### 4B2. How do high or low values of these variables contribute to the prediction of a particular cluster?
+![SHAP Summary: High-Density, theft-dominated(held-out test set, n=44)](figures/fig2_SHAP_summary.png)
 
-#### 4B3. Do different clusters have different sets of influential variables?
+The most prominent variables were all alcohol licenses (0.06328), poverty rate (0.03019), entertainment licenses (0.03015), and restaurant licenses (0.04454). Larger alcohol-license, restaurant, and entertainment densities normally drove predictions toward this cluster. Additionally, increased population density and renter share participated positively. While, increased poverty rates pushed predictions away from this cluster. This indicates that the model related this cluster with areas having higher business operation and population, rather than areas with higher poverty rates.
 
-Present a SHAP summary plot for each cluster and discuss the results.
+### Late-night and Weekend
+! [SHAP Summary: Late-night and Weekend, held-out test set (n = 44)](figures/fig3_latenight_weekend.png)
+
+The most significant variables were bar/nightclub licenses (0.05098), dancing licenses (0.04195), and entertainment licenses (0.02760). Increased dancing and entertainment license densities typically assisted in predicting this cluster. But, bar/nightclub licenses had negative mean SHAP contributions for both high and low values. This demonstrates that nightlife-related businesses were essential for determining this cluster.  
+
+### Vehicle-theft, lower density
+! [SHAP Summary: Vehicle-theft, lower density, held-out test set (n = 44)](figure/fig4_vehicle_theft_lower.png)
+
+All alcohol licenses (0.04177), renter share (0.04625), poverty rate (0.06616), and median household income (0.03976) were the most impactful variables. Higher poverty, renter share, population density, and alcohol-license density regularly drove predictions away from this cluster. Higher household income is usually positively associated with predicting membership. These results imply that the model is related to this cluster with less business activity, lower population, and lower poverty. These traits are consistent with its lower-density profile. 
+
+### Violent-mix
+! [ SHAP Summary: Violent-mix held-out test set (n = 44)](figure/fig5_violent_mix.png)
+
+Poverty rate (0.08689) is the most significant variable, followed by median household income (0.06513), all alcohol licenses (0.03819), and entertainment licenses (0.03544). Increased poverty rates and reduced household income heavily contributed to predicting this cluster. Lower alcohol-license and entertainment-license densities also drove predictions. This means that the model identified the violent-mix cluster primarily through social and economic traits, specifically through higher poverty and lower household income.
+
+#### Differences between clusters
+
+Generally, the SHAP results displayed the various important variables for each cluster. Alcohol-related business density was specifically impactful for the high-density, theft-dominated, and late-night and weekend clusters. In comparison, the poverty rate and household income were important for the violent-mix and vehicle-theft, lower-density clusters.
+
+While analyzing the results, the poverty rate was found to be especially useful for differentiating the last two clusters, however its direction varies: increased poverty contributed to violent-mix and away from vehicle-theft, lower density. This shows that the same variables can assist differently depending on a specific cluster the model is predicting.
 
 ### 4C. Comparison with cluster profiles
+
+#### High-density, theft-dominated
+This clusters high crime density and theft-intense profile were supported by SHAP results displaying the significance of alcohol licenses, restaurant activity, and population density. 
+
+#### Late-night and weekend
+Increased midnight and weekend crime shares were consistent with the essential bar/nightclub, dancing, and entertainment license. But, the model does not directly distinguish late-night crime since crime timing was not a predictor.
+
+#### Violent-mix
+The high violent-crime share (20.9%), gun-crime share (13%), and poverty rate were consisten with SHAP determining as its strongest predictor and household income as its second.
+
+#### Vehicle-theft, lower-density
+The low overall crime density and increased vehicle-related theft shares are supported by SHAP results displaying that reduced population density and lower business density contributed toward predicting this cluster.
 
 Compare your SHAP results with the descriptive analysis conducted in Task 2.
 
