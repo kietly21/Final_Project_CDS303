@@ -211,12 +211,12 @@ The most prominent variables were all alcohol licenses (0.06328), poverty rate (
 The most significant variables were bar/nightclub licenses (0.05098), dancing licenses (0.04195), and entertainment licenses (0.02760). Increased dancing and entertainment license densities typically assisted in predicting this cluster. But, bar/nightclub licenses had negative mean SHAP contributions for both high and low values. This demonstrates that nightlife-related businesses were essential for determining this cluster.  
 
 ### Vehicle-theft, lower density
-![SHAP Summary: Vehicle-theft, lower density, held-out test set (n = 44)](figure/fig4_vehicle_theft_lower.png)
+![SHAP Summary: Vehicle-theft, lower density, held-out test set (n = 44)](figures/fig4_vehicle_theft_lower.png)
 
 All alcohol licenses (0.04177), renter share (0.04625), poverty rate (0.06616), and median household income (0.03976) were the most impactful variables. Higher poverty, renter share, population density, and alcohol-license density regularly drove predictions away from this cluster. Higher household income is usually positively associated with predicting membership. These results imply that the model is related to this cluster with less business activity, lower population, and lower poverty. These traits are consistent with its lower-density profile. 
 
 ### Violent-mix
-![ SHAP Summary: Violent-mix held-out test set (n = 44)](figure/fig5_violent_mix.png)
+![ SHAP Summary: Violent-mix held-out test set (n = 44)](figures/fig5_violent_mix.png)
 
 Poverty rate (0.08689) is the most significant variable, followed by median household income (0.06513), all alcohol licenses (0.03819), and entertainment licenses (0.03544). Increased poverty rates and reduced household income heavily contributed to predicting this cluster. Lower alcohol-license and entertainment-license densities also drove predictions. This means that the model identified the violent-mix cluster primarily through social and economic traits, specifically through higher poverty and lower household income.
 
