@@ -186,6 +186,7 @@ The late night cluster is difficult to differentiate. Within this cluster of 25 
 
 
 ## 4. Explain Cluster Membership Using SHAP
+SHAP was applied to the Random Forest model to comprehend how neighborhood characteristics participate in predicting association in the four crime clusters. The analysis utilized 15 non-crime predictors and the test set of 44 census tracts. Positive SHAP values drive a prediction toward a cluster, whereas negative values push it away. The results explain the model's predictions, not cause-and-effect relationships.
 
 ### 4A. Global feature importance
 
