@@ -229,24 +229,16 @@ While analyzing the results, the poverty rate was found to be especially useful 
 ### 4C. Comparison with cluster profiles
 
 #### High-density, theft-dominated
-This clusters high crime density and theft-intense profile were supported by SHAP results displaying the significance of alcohol licenses, restaurant activity, and population density. 
+This cluster's high crime density and theft-intense profile were supported by SHAP results displaying the significance of alcohol licenses, restaurant activity, and population density. 
 
 #### Late-night and weekend
-Increased midnight and weekend crime shares were consistent with the essential bar/nightclub, dancing, and entertainment license. But, the model does not directly distinguish late-night crime since crime timing was not a predictor.
+Increased midnight and weekend crime shares were consistent with the essential bar/nightclub, dancing, and entertainment license. But the model does not directly distinguish late-night crime since crime timing was not a predictor.
 
 #### Violent-mix
-The high violent-crime share (20.9%), gun-crime share (13%), and poverty rate were consisten with SHAP determining as its strongest predictor and household income as its second.
+The high violent-crime share (20.9%), gun-crime share (13%), and poverty rate were consistent with SHAP being determined as its strongest predictor and household income as its second.
 
 #### Vehicle-theft, lower-density
 The low overall crime density and increased vehicle-related theft shares are supported by SHAP results displaying that reduced population density and lower business density contributed toward predicting this cluster.
-
-Compare your SHAP results with the descriptive analysis conducted in Task 2.
-
-Are the results consistent with the observed cluster characteristics?
-
-Did SHAP reveal any patterns that were not obvious from the descriptive statistics?
-
-Are there any variables that are important for distinguishing particular clusters but not others?
 
 ## 5. Discuss Your Findings and Their Implications
 
