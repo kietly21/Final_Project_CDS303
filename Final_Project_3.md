@@ -190,7 +190,7 @@ SHAP was applied to the Random Forest model to comprehend how neighborhood chara
 
 ### 4A. Global feature importance
 
-#### 4A1. Which variables are most influential across the classification model?
+#### 4A. Which variables are most influential across the classification model?
 ![Global SHAP Feature Importance (test set, n = 44)](figures/fig1_global_SHAP.png)
 
 The global SHAP results demonstrate that the poverty rate was the most impactful variable, with a mean absolute SHAP value of 0.04995. Various important variables included median household income (0.03486), renter share (0.03006), bar/nightclub licenses (0.03070), and alcohol licenses (0.03999). In contrast, Metro entrances (0.00560) and stations (0.00381) had the lowest significance. The graph above displays the 10 most important variables. 
