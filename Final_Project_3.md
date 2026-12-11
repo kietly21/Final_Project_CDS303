@@ -148,7 +148,7 @@ This cluster has the lowest crime density, with a median of about 88 incidents p
 
 ### Figure 2. Heat Map
 
-![Cluster profile heat map](figures/clustering/fig5_cluster_profile_heatmap.png)
+![Cluster profile heat map](figures/clustering/cluster_profile_heatmap.png)
 
 ### 2.2 How is it different from other clusters?
 
