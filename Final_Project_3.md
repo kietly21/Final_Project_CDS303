@@ -132,6 +132,8 @@ Cluster-level results from cross-validated analysis (for all 173 tracts):
 | Violent mix | 0.66 | 0.74 | 0.70 | 42 |
 | Low density, vehicle theft | 0.52 | 0.57 | 0.54 | 30 |
 
+Vehicle theft has 30 tracts here and 31 in Task 2, because tract 9800 is excluded from classification.
+
 ![Test set confusion matrix](figures/fig5_confusion_test.png)
 
 *Test set confusion matrix*
@@ -160,7 +162,7 @@ Of these, poverty rate is most important ([0.xxx]). However, individual alcohol 
 
 Violent mix tracts have the highest levels of poverty (30.5%) compared to 8.7-14.4% for other tracts. They also have almost no bars/nightclubs (median 0 licenses). Vehicle theft tracts similarly have minimal venues. By contrast, high density and late night tracts have high numbers of bars/nightclubs (4.6 and 10.8 licenses/km² respectively).
 
-The model reasonably well distinguishes between violent mix and vehicle theft tracts and the venue rich clusters (recall 0.57-0.75).
+The model reasonably well distinguishes between violent mix and vehicle theft tracts and the venue-rich clusters (recall 0.57-0.75).
 
 The late night cluster is difficult to differentiate. Within this cluster of 25 tracts, 14 are predicted to be high density. These are comparable to high density tracts in terms of crime density, venues and residents. What differentiates late night tracts is the time at which crimes occur. None of the input variables captures this. Therefore it is appropriate not to refer to this as a nightlife cluster.
 
@@ -169,7 +171,6 @@ The late night cluster is difficult to differentiate. Within this cluster of 25 
 - Accuracy does not confirm that clusters represent useful or transferable information. The cluster analysis silhouette score was 0.33 and there is overlap between clusters.
 - For 173 tracts, there is some variability between fold results (sd [~0.0x-0.0x]). Furthermore, the test set of 44 tracts is also quite noisy. Single variable importances fall within this inter-fold variability, other than for poverty rate and the variable types.
 - Inter-related alcohol license variables are similarly important. However, this reflects rather than causes the identified crime trends.
-
 
 ## 4. Explain Cluster Membership Using SHAP
 SHAP was applied to the Random Forest model to comprehend how neighborhood characteristics participate in predicting association in the four crime clusters. The analysis utilized 15 non-crime predictors and the test set of 44 census tracts. Positive SHAP values drive a prediction toward a cluster, whereas negative values push it away. The results explain the model's predictions, not cause-and-effect relationships.
