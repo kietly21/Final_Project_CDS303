@@ -10,7 +10,6 @@
 Visualize the clustering results using appropriate plots.
 
 ## 2. Characterize and Interpret Your Clusters
-For each cluster, address:
 
 ### 2.1 What are its defining characteristics?
 
@@ -34,7 +33,7 @@ The violent-mix cluster has the highest violent-related crime share of 20.9% and
 #### Vehicle-Theft, Lower Density (31 tracts)
 This cluster has the lowest crime density, with a median of about 88 incidents per km^2. But, vehicle-relevant theft accounts for a substantial proportion of its incidents: automobile theft makes up for 29.2%, and theft from vehicles accounts for 33.3%. Collectively, these classifications portray roughly 58.5% of incidents in the regular tract. These areas also have the lowest population concentration and renter share, with a median renter share of about 33%.
 
-### Figure 2. Heat Map
+![Cluster means of the clustering variables (z-scores)](figures/cluster_profile_heatmap.png)
 
 ### 2.2 How is it different from other clusters?
 
@@ -59,15 +58,10 @@ When we compare this cluster with the Violent-Mix cluster, this group has a lowe
 | Bar & nightclub licenses per km^2 | 10.8 | 4.6 | 0.128 |
 | Dancing licenses per km^2 | 4.5 | 1.5 | 0.055 |
 
-### Figure 3
-
 ### 2.3 Are there any unexpected or interesting patterns?
-
-Figure 4. DC census tracts by cluster.
 
 #### High-Density, Theft-Dominated
 Something interesting that was discovered is that this cluster has a moderately low violent-crime share however represents for roughly 40% of all violent altercations throughout the dataset. This is due to it comprising of the biggest number of tracts and incidents.
-Figure 5a. High-density, theft-dominated tracts
 
 #### Late-Night and Weekend
 An interesting discovery is that late-night crime does not automatically suggest more violent crimes. Its violent-crime share is only 8.8%, which is alike to the High-Density and Theft-Dominate group. Another interesting pattern is that not all tracts in this cluster have lots of bars or nightclubs. For instance, various tracts in Ward 7 contain high midnight crime shares regardless of having few nightlife establishments. This implies that nightlife venues cannot not explain late-night crime patterns across all these areas. This cluster has a somewhat low mean silhouette score of 0.24, meaning that some tracts do not match the cluster as much as others.
@@ -80,6 +74,8 @@ An interesting discovery is that late-night crime does not automatically suggest
 
 #### Violent-Mix
 The most unexpected pattern is that the cluster with the greatest violent and gun crime contains the fewest businesses, so violent crime here does not follow nightlife. This argues the assumption that areas with more nightlife activity have more violent crimes. It also accounts for roughly 36% of all violent incidents and 41% of gun-related occurrences, even though it contains only 24.5% of the population. 83% of its tracts are within wards 7 & 8. Its silhouette score is 0.46, which is a high mean, making it the most clearly separated group. 
+
+![Silhouette per tract, Cluster Size](figures/silhouette_cluster_size.png)
 
 #### Vehicle-Theft, Lower Density 
 Based on the results, vehicle theft is most predominant in the quietest residential areas, where there are the most owner-occupied tracts. This may suggest that parked vehicles are the primary thing to steal. The cluster is condensed in Wards 4 and 5, which contain 21 of its 31 tracts (68%), including 57% of Ward 4's tracts, with six more in Ward 7.
@@ -96,16 +92,6 @@ Violent-Mix reports the combination of offenses, a high amount of violent and gu
 
 #### Vehicle-Theft, Lower Density 
 This cluster name records the type of theft (roughly 58% of incidents are vehicle thefts) and the lowest crime density of any cluster. 
-
-Use appropriate tables and visualizations, such as:
-
-Cluster-level summary statistics
-
-Box plots or distribution plots
-
-Heatmaps of cluster profiles
-
-Spatial visualizations, if applicable
 
 ## 3. Classification (Random Forest)
 
