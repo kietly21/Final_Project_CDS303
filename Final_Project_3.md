@@ -242,12 +242,43 @@ The low overall crime density and increased vehicle-related theft shares are sup
 
 ## 5. Discuss Your Findings and Their Implications
 
-### 5.1 Key findings: What are the two or three most important findings from your analysis?
+### 5.1 Key findings
 
-### 5.2 Research question: To what extent did your analysis answer your research question?
+1. **Four different types of crime.** Using k-means (with k=4 and 3 components) we divided 174 tracts into four groups – High-density (theft focused) (76 tracts); Violent-mix (42 tracts); Vehicle-theft (lower density) (31 tracts); and Late-night and weekend (25 tracts). While clusters remained consistent (adjusted Rand index 0.92), the silhouette score was only fair (0.33) meaning that there is some overlap between clusters.
+2. **Late-night crime is not solely associated with nightlife.** Whilst the Late-night and weekend cluster has the largest proportion of crime occurring at both midnight (30.9%) and during weekends (32.3%), only 12 (of 25) tracts in this group have 5+ bar licences. Indeed, 10 tracts have 2 or less bar licences. The Random Forest (RF) could not reliably distinguish between this group and High-density group (cross-validated recall = 0.32; 9/25 tracts were classified as High-density).
+3. **Violent crime relates to socio-economic factors rather than nightlife.** Violent-mix group comprises 24.5% of tracts but accounts for around 36% of violent crimes and 41% of gun crimes. It also has the highest level of poverty (30.5%) and lowest income ($53,000) – and virtually no bars (median = 0). 35/42 tracts in this group are in Wards 7 and 8. Again, poverty rate and income were key drivers (highest SHapley Additive exPlanations (SHAP) values) for this group.
+4. **Classification and SHAP analysis confirmed the above groupings.** Using non-crime data, RF outperformed a baseline model which always allocated tracts to the most common group (cross-validated accuracy 0.605 vs 0.439). Alcohol licence density was predominantly used to identify the High-density and Late-night groups. Poverty and income were used to recognise Violent-mix and Vehicle-theft groups.
 
-### 5.3 Practical implications: How could your intended audience use these findings? What specific decisions, comparisons, or further investigations could they inform?
+### 5.2 Research question
 
-### 5.4 Limitations: What limitations arise from your data, preprocessing decisions, PCA, clustering, classification, or model interpretation?
+Do 'nightlife-type' areas exist – areas where late-night crime concentrates – which also have numerous night-time facilities (bars, night-clubs etc.) and Metro stations? And how do such areas differ from those where daytime crime predominates?
 
-Future improvements: What additional datasets or analytical approaches could strengthen your findings?
+Our analysis shows:
+
+- **Yes** – there is a group of 25 tracts (14.4%) which have around double the midnight crime proportion of the High-density group (30.9% vs 15.2%). This group also has greater numbers of bars and dance facilities than other groups.
+- **No** – this is not a distinct nightlife group. As noted earlier, late-night crime also occurs in areas with limited night-time facilities (such as Ward 7). Furthermore, principal component analysis (PCA) undertaken in Project 2 indicated that midnight crime proportion was only weakly related to bar density (r=0.17). Metro variables were not highly important in either RF or SHAP analysis.
+
+Generally, differences between 'nightlife-type' areas and daytime-focused areas relate to times of crime and number of facilities. Whilst the High-density group has comparable levels of crime, it is evening-focused. Another group of tracts has concentrated violent crime – characterised by high levels of poverty and low numbers of facilities. Again, venue regulation is unlikely to help to address this issue.
+
+### 5.3 Practical implications
+
+- **Advisory Neighborhood Commissions (ANCs)** can use our analysis to compare a tract's late-night and violent crime proportions together with the number of facilities to identify similar tracts. When assessing (re)application for licenses, supporting evidence should be obtained to assess whether specific aspects relating to night-time facilities (for example opening hours and security provision) are appropriate for a given area – since late-night crime does not automatically imply that facilities are responsible for it.
+- **Mayor's Office of Nightlife and Culture (MONC)** can distinguish between areas where late-night crime occurs in areas with many facilities (and which may be suitable for engaging with stakeholders – including facility owners, local people and agencies) and areas where late-night crime occurs in areas with limited facilities (where other issues are more likely to be relevant).
+- **Agencies tackling violent crime** might target the Violent-mix group of tracts – where both violent and gun crime is concentrated and where poverty levels are greatest. As noted above, venue regulation is unlikely to help to tackle this issue.
+- **Further work.** The 9 Late-night tracts that were assigned to the High-density group, together with Late-night tracts that have limited facilities, are most helpful for further local analysis.
+
+### 5.4 Limitations
+
+- **Data.** Only one year (2025) of crime data was analysed – and only reported crime is included. Other data (American Community Survey (ACS) – 2020-2024; licenses – 2026; Metro – 2016) relate to different time periods. Locations were generalised to the block level. For some crimes, times were not available or were not provided promptly. Therefore, only crimes reported within 1 day were analysed.
+- **Pre-processing.** Tracts with <30 (well timed) crimes were removed (so results relate to tracts with higher numbers of recorded crimes). Tract 9800 (National Mall) – a small ward (17 people) – was also removed from the groupings. For 8 tracts, income data was not available and was imputed.
+- **PCA.** Only 3 principal components (explaining 62.9% of variation) were retained – resulting in some loss of information. Clusters varied when using 2 principal components (adjusted Rand index 0.44) but were consistent for k=4 (0.93) and without PCA (0.84). Thus, selection of k=4 required subjective assessment as the various measures did not indicate a specific optimal value.
+- **Classification.** With 173 tracts, the relatively small test set (44 tracts) led to somewhat variable results (test accuracy = 0.545). Hyper-parameters were not optimised. And whilst clusters were recognised, accuracy does not confirm that these clusters represent meaningful groupings.
+- **Model interpretation.** SHAP analysis was performed only on the 44-tract test set. Variables relating to night-time facilities are inter-related – and so care should be taken when interpreting variable importance. Also, SHAP provides information on model predictions – not on underlying reasons for predictions.
+
+### Future improvements
+
+- Analyse multi-year crime data. Then align license, Metro and ACS data with relevant years.
+- Introduce additional variables such as night-time facility opening/closing times, type of alcohol license, land use/zoning details, event schedules and data on night-time population (and/or footfall) – which may help to understand why late-night crime occurs in areas with limited night-time facilities.
+- Introduce police data (patrolling and requests for police service) to allow for variations in crime reporting.
+- Investigate alternative approaches to cluster identification (for example hierarchical clustering, Gaussian mixtures and location restricted clustering) to assess whether clusters are consistently recognised using different approaches.
+- Develop models at a more detailed geographical level (for example block-groups) and/or at an incident level. Perform cross-validated SHAP analysis to analyse all tracts.
