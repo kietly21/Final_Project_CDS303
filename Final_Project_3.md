@@ -148,7 +148,7 @@ This cluster has the lowest crime density, with a median of about 88 incidents p
 
 ### Figure 2. Heat Map
 
-![Cluster profile heat map](figures/clustering/cluster_profile_heatmap.png)
+![Cluster profile heat map](figures/clustering/fig5_cluster_profile_heatmap.png)
 
 ### 2.2 How is it different from other clusters?
 
@@ -173,11 +173,24 @@ When we compare this cluster with the Violent-Mix cluster, this group has a lowe
 | Bar & nightclub licenses per km^2 | 10.8 | 4.6 | 0.128 |
 | Dancing licenses per km^2 | 4.5 | 1.5 | 0.055 |
 
+### Figure 3. Late-night and weekend versus the other clusters
+
+![Crime variables by cluster](figures/clustering/fig3a_boxplots_crime.png)
+
+![Variables not used for clustering, by cluster](figures/clustering/fig3b_boxplots_context.png)
+
 ### 2.3 Are there any unexpected or interesting patterns?
+
+Figure 4. DC census tracts by cluster.
+
+![Washington, D.C. census tracts by crime-pattern cluster](figures/clustering/fig4_cluster_map.png)
 
 #### High-Density, Theft-Dominated
 Something interesting that was discovered is that this cluster has a moderately low violent-crime share however represents for roughly 40% of all violent altercations throughout the dataset. This is due to it comprising of the biggest number of tracts and incidents.
+
 Figure 5a. High-density, theft-dominated tracts
+
+![High-density, theft-dominated tracts](figures/clustering/fig5a_high_density_tracts.png)
 
 #### Late-Night and Weekend
 An interesting discovery is that late-night crime does not automatically suggest more violent crimes. Its violent-crime share is only 8.8%, which is alike to the High-Density and Theft-Dominate group. Another interesting pattern is that not all tracts in this cluster have lots of bars or nightclubs. For instance, various tracts in Ward 7 contain high midnight crime shares regardless of having few nightlife establishments. This implies that nightlife venues cannot explain late-night crime patterns across all these areas. This cluster has a somewhat low mean silhouette score of 0.24, meaning that some tracts do not match the cluster as much as others.
