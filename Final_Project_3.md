@@ -173,11 +173,7 @@ When we compare this cluster with the Violent-Mix cluster, this group has a lowe
 | Bar & nightclub licenses per km^2 | 10.8 | 4.6 | 0.128 |
 | Dancing licenses per km^2 | 4.5 | 1.5 | 0.055 |
 
-### Figure 3
-
 ### 2.3 Are there any unexpected or interesting patterns?
-
-Figure 4. DC census tracts by cluster.
 
 #### High-Density, Theft-Dominated
 Something interesting that was discovered is that this cluster has a moderately low violent-crime share however represents for roughly 40% of all violent altercations throughout the dataset. This is due to it comprising of the biggest number of tracts and incidents.
