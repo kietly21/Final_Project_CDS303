@@ -1,5 +1,5 @@
 # Crime Analytics in Washington, D.C.
-**Final Project 3: Clustering, Classification**
+**Final Project 3: Clustering, Classification, SHAP**
 
 **Team:** Myles Lewis, Kiet Ly · CDS 303 Data Mining
 
@@ -141,7 +141,6 @@ Mean silhouette by cluster:
 Cluster profiles are shown in Figure 2 (heat map) in Section 2, and the map of tracts is Figure 4.
 
 ## 2. Characterize and Interpret Your Clusters
-For each cluster, address:
 
 ### 2.1 What are its defining characteristics?
 
@@ -239,16 +238,6 @@ Violent-Mix reports the combination of offenses, a high amount of violent and gu
 
 #### Vehicle-Theft, Lower Density 
 This cluster name records the type of theft (roughly 58% of incidents are vehicle thefts) and the lowest crime density of any cluster. 
-
-Use appropriate tables and visualizations, such as:
-
-Cluster-level summary statistics
-
-Box plots or distribution plots
-
-Heatmaps of cluster profiles
-
-Spatial visualizations, if applicable
 
 ## 3. Classification (Random Forest)
 
