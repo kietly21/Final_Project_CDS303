@@ -1,5 +1,5 @@
 # Crime Analytics in Washington, D.C.
-**Final Project 3: Clustering, Classification and Explainable AI**
+**Final Project 3: Clustering, Classification**
 
 **Team:** Myles Lewis, Kiet Ly · CDS 303 Data Mining
 
