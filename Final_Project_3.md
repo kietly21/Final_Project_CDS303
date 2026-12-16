@@ -19,7 +19,7 @@ Four clusters were identified – High-density (theft focused – 76 tracts); La
 
 ## 1. Performing Clustering
 
-Code can be found in [Myles_Kiet_Full_Project_Pipeline.ipynb](code/Myles_Kiet_Full_Project_Pipeline.ipynb), Part 3. Figures are in `figures/` and tables are in `outputs/clustering/`.
+Code can be found in [Myles_Kiet_Full_Project_Pipeline.ipynb](code/Myles_Kiet_Full_Project_Pipeline.ipynb), Part 3. Figures are in `figures/`. Tables are created in an `outputs/` folder when the notebook is run.
 
 ### 1.1 Explain which variables or principal components were used for clustering and why.
 
@@ -243,7 +243,7 @@ This cluster name records the type of theft (roughly 58% of incidents are vehicl
 
 ## 3. Classification (Random Forest)
 
-Code can be found in [Myles_Kiet_Full_Project_Pipeline.ipynb](code/Myles_Kiet_Full_Project_Pipeline.ipynb), Part 5. Figures are in `figures/` and tables are in `outputs/classification/`.
+Code can be found in [Myles_Kiet_Full_Project_Pipeline.ipynb](code/Myles_Kiet_Full_Project_Pipeline.ipynb), Part 5. Figures are in `figures/`. Tables are created in an `outputs/` folder when the notebook is run.
 
 **Model.** Random Forest (RF) was chosen as it can handle a relatively small dataset (173 tracts), non-Normal and correlated data and there is no requirement to standardize. It also provides variable importance. Neural networks require a larger dataset and are less easily interpreted, so RF was selected for this analysis.
 
