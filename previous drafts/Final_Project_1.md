@@ -127,6 +127,6 @@ This additional dataset from Boston adds:
 
 ## 6. Project updates
 
-- **Session 1 (this page):** paper summary, variable selection and supplementary dataset.
+- **Session 1 (this page):** paper summary, variable selection and supplementary dataset. (Boston dataset removed from plan)
 - **Final Project 2:** data integration, research question and principal component analysis (PCA): [Final_Project_2.md](Final_Project_2.md).
 - **Final Project 3:** clustering, characterization, classification, SHAP (SHapley Additive exPlanations) and discussion: [Final_Project_3.md](../Final_Project_3.md).
