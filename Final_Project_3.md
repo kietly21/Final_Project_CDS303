@@ -39,7 +39,7 @@ Code can be found in [Myles_Kiet_Full_Project_Pipeline.ipynb](code/Myles_Kiet_Fu
 - **Tracts.** Tracts needed at least 30 well-timed incidents. This leaves 174 of 206 tracts (32 excluded). There are no missing values in these variables.
 - **Left out.** Daytime share (the three time shares sum to 1), other-theft share (offense shares sum to 1) and gun share (r = 0.87 with violent share, so including both would count violence twice).
 - **Density.** Incidents are per km² rather than per resident, because downtown tracts have few residents.
-- **Standardisation.** All variables were converted to z-scores (mean 0, standard deviation 1), so PCA (principal component analysis) is based on the correlation matrix and no variable dominates through its scale.
+- **Standardization.** All variables were converted to z-scores (mean 0, standard deviation 1), so PCA (principal component analysis) is based on the correlation matrix and no variable dominates through its scale.
 
 **Principal components.** PCA removes the correlation between inputs, so k-means does not count overlapping variables twice, and it drops low-variance directions that are mostly noise. Three components were retained (62.9% of variance). Parallel analysis (eigenvalue larger than the 95th percentile of shuffled data) and the Kaiser rule (eigenvalue > 1) agree: PC1-PC3 pass both and PC4 passes neither.
 
@@ -64,12 +64,12 @@ Code can be found in [Myles_Kiet_Full_Project_Pipeline.ipynb](code/Myles_Kiet_Fu
 
 ### 1.2 Explain your choice of clustering algorithm and its parameters.
 
-K-means (Euclidean distance) was applied to the 3 PC scores. PCs are standardised, uncorrelated, continuous variables, so Euclidean distance is meaningful for them, and k-means gives one hard cluster per tract that can be used as the target in classification.
+K-means (Euclidean distance) was applied to the 3 PC scores. PCs are standardized, uncorrelated, continuous variables, so Euclidean distance is meaningful for them, and k-means gives one hard cluster per tract that can be used as the target in classification.
 
 - `n_init = 50` random restarts. The run with the lowest within-cluster sum of squares (inertia) is kept.
 - Fixed random seed, so results are reproducible.
 - k was compared from 2 to 8 (see 1.3).
-- The same clustering was repeated on 2 PCs, 4 PCs and on all 8 standardised variables without PCA, to test how much the result depends on these choices.
+- The same clustering was repeated on 2 PCs, 4 PCs and on all 8 standardized variables without PCA, to test how much the result depends on these choices.
 
 ### 1.3 Justify the number of clusters where applicable.
 
@@ -130,11 +130,11 @@ Mean silhouette by cluster:
 - Violent-mix is the most clearly separated cluster (0.46). Late-night and weekend, and Vehicle-theft, lower density, are the least (0.24).
 - The solution is stable (ARI 0.92) and almost the same with 3 or 4 PCs (2.9% of tracts move). It is similar without PCA (5.7%), so PCA does not drive the findings. Using 2 PCs changes the result substantially (34.5% of tracts move), because PC3 carries the midnight-versus-evening contrast that defines the late-night cluster.
 
-### Visualisation of the clusters
+### Visualization of the clusters
 
 ![Clusters in principal component space](figures/cluster_pc_scatter.png)
 
-*Tracts in PC space, coloured by cluster*
+*Tracts in PC space, colored by cluster*
 
 ![Silhouette and cluster sizes](figures/cluster_silhouette_sizes.png)
 
@@ -245,7 +245,7 @@ This cluster name records the type of theft (roughly 58% of incidents are vehicl
 
 Code can be found in [Myles_Kiet_Full_Project_Pipeline.ipynb](code/Myles_Kiet_Full_Project_Pipeline.ipynb), Part 5. Figures are in `figures/` and tables are in `outputs/classification/`.
 
-**Model.** Random Forest (RF) was chosen as it can handle a relatively small dataset (173 tracts), non-Normal and correlated data and there is no requirement to standardise. It also provides variable importance. Neural networks require a larger dataset and are less easily interpreted, so RF was selected for this analysis.
+**Model.** Random Forest (RF) was chosen as it can handle a relatively small dataset (173 tracts), non-Normal and correlated data and there is no requirement to standardize. It also provides variable importance. Neural networks require a larger dataset and are less easily interpreted, so RF was selected for this analysis.
 
 **Target.** The 4 cluster names identified in Task 1.
 
@@ -260,8 +260,8 @@ Cluster names, IDs (GEOID, NAME and TRACT) and all crime data (proportions, numb
 ### Training
 
 - Train/test split (stratified): train (75%, 129 tracts); test (25%, 44 tracts). random_state = 42.
-- Missing data (income for 7 tracts; percentage renting for 1 tract) was imputed using the median value from the training data. Tree models do not require data to be standardised.
-- Number of trees: 500. min_samples_leaf = 2. max_features = 'sqrt'. class_weight = 'balanced'. Model hyperparameters were not extensively optimised as, given the relatively small number of tracts (173), optimisation tended to optimise for random error.
+- Missing data (income for 7 tracts; percentage renting for 1 tract) was imputed using the median value from the training data. Tree models do not require data to be standardized.
+- Number of trees: 500. min_samples_leaf = 2. max_features = 'sqrt'. class_weight = 'balanced'. Model hyperparameters were not extensively optimized as, given the relatively small number of tracts (173), optimization tended to optimize for random error.
 - As the test set is also small, repeated (3 times) stratified 5-fold cross-validation is additionally undertaken to assess performance.
 
 ### Results
@@ -392,9 +392,9 @@ The low overall crime density and increased vehicle-related theft shares are sup
 ### 5.1 Key findings
 
 1. **Four different types of crime.** Using k-means (with k=4 and 3 components) we divided 174 tracts into four groups – High-density (theft focused) (76 tracts); Violent-mix (42 tracts); Vehicle-theft (lower density) (31 tracts); and Late-night and weekend (25 tracts). While clusters remained consistent (adjusted Rand index 0.92), the silhouette score was weak-to-moderate (0.33) meaning that there is some overlap between clusters.
-2. **Late-night crime is not solely associated with nightlife.** Whilst the Late-night and weekend cluster has the largest proportion of crime occurring at both midnight (30.9%) and during weekends (32.3%), only 12 (of 25) tracts in this group have 5+ bar licences. Indeed, 10 tracts have 2 or less bar licences. The Random Forest (RF) could not reliably distinguish between this group and High-density group (cross-validated recall = 0.16; 14/25 tracts were classified as High-density).
+2. **Late-night crime is not solely associated with nightlife.** While the Late-night and weekend cluster has the largest proportion of crime occurring at both midnight (30.9%) and during weekends (32.3%), only 12 (of 25) tracts in this group have 5+ bar licenses. Indeed, 10 tracts have 2 or less bar licenses. The Random Forest (RF) could not reliably distinguish between this group and High-density group (cross-validated recall = 0.16; 14/25 tracts were classified as High-density).
 3. **Violent crime relates to socio-economic factors rather than nightlife.** Violent-mix group comprises 24.5% of the population but accounts for around 36% of violent crimes and 41% of gun crimes. It also has the highest level of poverty (30.5%) and lowest income ($53,000) – and virtually no bars (median = 0). 35/42 tracts in this group are in Wards 7 and 8. Again, poverty rate and income were key drivers (highest SHapley Additive exPlanations (SHAP) values) for this group.
-4. **Classification and SHAP analysis confirmed the above groupings.** Using non-crime data, RF outperformed a baseline model which always allocated tracts to the most common group (cross-validated accuracy 0.642 vs 0.439). Alcohol licence density was predominantly used to identify the High-density and Late-night groups. Poverty and income were used to recognise Violent-mix and Vehicle-theft groups.
+4. **Classification and SHAP analysis confirmed the above groupings.** Using non-crime data, RF outperformed a baseline model which always allocated tracts to the most common group (cross-validated accuracy 0.642 vs 0.439). Alcohol license density was predominantly used to identify the High-density and Late-night groups. Poverty and income were used to recognize Violent-mix and Vehicle-theft groups.
 
 ### 5.2 Research question
 
@@ -405,7 +405,7 @@ Our analysis shows:
 - **Yes** – there is a group of 25 tracts (14.4%) which have around double the midnight crime proportion of the High-density group (30.9% vs 15.2%). This group also has greater numbers of bars and dance facilities than other groups.
 - **No** – this is not a distinct nightlife group. As noted earlier, late-night crime also occurs in areas with limited night-time facilities (such as Ward 7). Furthermore, principal component analysis (PCA) undertaken in Project 2 indicated that midnight crime proportion was only weakly related to bar density (r=0.17). Metro variables were not highly important in either RF or SHAP analysis.
 
-Generally, differences between 'nightlife-type' areas and daytime-focused areas relate to times of crime and number of facilities. Whilst the High-density group has comparable levels of crime, it is evening-focused. Another group of tracts has concentrated violent crime – characterised by high levels of poverty and low numbers of facilities. Again, venue regulation is unlikely to help to address this issue.
+Generally, differences between 'nightlife-type' areas and daytime-focused areas relate to times of crime and number of facilities. While the High-density group has comparable levels of crime, it is evening-focused. Another group of tracts has concentrated violent crime – characterized by high levels of poverty and low numbers of facilities. Again, venue regulation is unlikely to help to address this issue.
 
 ### 5.3 Practical implications
 
@@ -416,19 +416,19 @@ Generally, differences between 'nightlife-type' areas and daytime-focused areas 
 
 ### 5.4 Limitations
 
-- **Data.** Only one year (2025) of crime data was analysed – and only reported crime is included. Other data (American Community Survey (ACS) – 2020-2024; licenses – 2026; Metro – 2016) relate to different time periods. Locations were generalised to the block level. For some crimes, times were not available or were not provided promptly. Therefore, only crimes reported within 1 day were analysed.
+- **Data.** Only one year (2025) of crime data was analyzed – and only reported crime is included. Other data (American Community Survey (ACS) – 2020-2024; licenses – 2026; Metro – 2016) relate to different time periods. Locations were generalized to the block level. For some crimes, times were not available or were not provided promptly. Therefore, only crimes reported within 1 day were analyzed.
 - **Pre-processing.** Tracts with <30 (well timed) crimes were removed (so results relate to tracts with higher numbers of recorded crimes). Tract 9800 (National Mall) – a small tract (17 people) – was also removed from the groupings. For 7 tracts, income data was not available and was imputed.
 - **PCA.** Only 3 principal components (explaining 62.9% of variation) were retained – resulting in some loss of information. Clusters varied when using 2 principal components (adjusted Rand index 0.44) but were consistent with 4 principal components (0.93) and without PCA (0.84). Selection of k=4 also required subjective assessment as the various measures did not indicate a specific optimal value.
-- **Classification.** With 173 tracts, the relatively small test set (44 tracts) led to somewhat variable results (test accuracy = 0.659). Hyper-parameters were not optimised. And whilst clusters were recognised, accuracy does not confirm that these clusters represent meaningful groupings.
+- **Classification.** With 173 tracts, the relatively small test set (44 tracts) led to somewhat variable results (test accuracy = 0.659). Hyper-parameters were not optimized. And while clusters were recognized, accuracy does not confirm that these clusters represent meaningful groupings.
 - **Model interpretation.** SHAP analysis was performed only on the 44-tract test set. Variables relating to night-time facilities are inter-related – and so care should be taken when interpreting variable importance. Also, SHAP provides information on model predictions – not on underlying reasons for predictions.
 
 ### Future improvements
 
-- Analyse multi-year crime data. Then align license, Metro and ACS data with relevant years.
+- Analyze multi-year crime data. Then align license, Metro and ACS data with relevant years.
 - Introduce additional variables such as night-time facility opening/closing times, type of alcohol license, land use/zoning details, event schedules and data on night-time population (and/or footfall) – which may help to understand why late-night crime occurs in areas with limited night-time facilities.
 - Introduce police data (patrolling and requests for police service) to allow for variations in crime reporting.
-- Investigate alternative approaches to cluster identification (for example hierarchical clustering, Gaussian mixtures and location restricted clustering) to assess whether clusters are consistently recognised using different approaches.
-- Develop models at a more detailed geographical level (for example block-groups) and/or at an incident level. Perform cross-validated SHAP analysis to analyse all tracts.
+- Investigate alternative approaches to cluster identification (for example hierarchical clustering, Gaussian mixtures and location restricted clustering) to assess whether clusters are consistently recognized using different approaches.
+- Develop models at a more detailed geographical level (for example block-groups) and/or at an incident level. Perform cross-validated SHAP analysis to analyze all tracts.
 
 ## AI Disclosure
 
